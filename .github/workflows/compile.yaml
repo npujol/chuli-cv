@@ -22,8 +22,27 @@ jobs:
         with:
           typst-version: 'latest'
 
-      - run: typst compile ./template/cv.typ --font-path ./src/fonts --root .
-      - run: typst compile ./template/letter.typ --font-path ./src/fonts --root .
+      # Install the package modules locally for the CV template. Typst package roots
+      # contain <namespace>/<name>/<version>; template/letter.typ uses the published package.
+      - name: Install local Typst package
+        run: |
+          install_package() {
+            local namespace="$1" name="$2" manifest="$3"
+            local destination=".typst/packages/$namespace/$name/0.1.0"
+            mkdir -p "$destination"
+            sed "s/^name = .*/name = \"$name\"/" "$manifest" > "$destination/typst.toml"
+            cp lib.typ "$destination/"
+            cp -R modules "$destination/"
+          }
+          install_package local typcv typst.toml
+          install_package preview fontawesome .typst/packages/preview/fontawesome/0.1.0/typst.toml
+
+      - name: Compile templates
+        env:
+          TYPST_PACKAGE_PATH: ${{ github.workspace }}/.typst/packages
+        run: |
+          typst compile ./template/cv.typ --font-path ./fonts --root . /tmp/cv.pdf
+          typst compile ./template/letter.typ --font-path ./fonts --root . /tmp/letter.pdf
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
