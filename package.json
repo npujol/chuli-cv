@@ -1,0 +1,15 @@
+{
+  "name": "chuli-cv-release",
+  "private": true,
+  "description": "Semantic release tooling for the chuli-cv Typst package",
+  "scripts": {
+    "release": "semantic-release"
+  },
+  "devDependencies": {
+    "@semantic-release/exec": "^6.0.3",
+    "@semantic-release/github": "^10.3.5",
+    "@semantic-release/commit-analyzer": "^11.1.0",
+    "@semantic-release/release-notes-generator": "^12.1.0",
+    "semantic-release": "^23.1.1"
+  }
+}

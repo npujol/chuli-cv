@@ -1,1 +1,4 @@
 *.pdf
+.devenv/
+.typst/
+node_modules/
