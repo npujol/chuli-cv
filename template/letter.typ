@@ -25,4 +25,4 @@ Sincerely,
 #letterFooter(  
   name: "Faye Valentine",
 )
-#letterSignature(image("/media/signature.jpeg", width: 25%))
+#letterSignature(image("media/signature.jpeg", width: 25%))
