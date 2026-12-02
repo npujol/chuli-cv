@@ -22,8 +22,7 @@ jobs:
         with:
           typst-version: 'latest'
 
-      # Install the package modules locally for the CV template. Typst package roots
-      # contain <namespace>/<name>/<version>; template/letter.typ uses the published package.
+      # Install a local package for the CV template, which imports @local/typcv.
       - name: Install local Typst package
         run: |
           install_package() {
@@ -36,7 +35,6 @@ jobs:
           }
           install_package local typcv typst.toml
           install_package preview fontawesome .typst/packages/preview/fontawesome/0.1.0/typst.toml
-          install_package preview chuli-cv typst.toml
 
       - name: Compile templates
         env:
