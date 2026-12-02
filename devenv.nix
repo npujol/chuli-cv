@@ -6,7 +6,7 @@
     typst
     just
     git
-    nodejs_20
+    nodejs_24
   ];
 
   env.TYPST_PACKAGE_PATH = "${toString ./.}/.typst/packages";
