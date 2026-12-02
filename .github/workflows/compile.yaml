@@ -22,7 +22,8 @@ jobs:
         with:
           typst-version: 'latest'
 
-      # Install a local package for the CV template, which imports @local/typcv.
+      # Install local packages for both templates so CI tests the current source,
+      # not stale versions published to the Typst registry.
       - name: Install local Typst package
         run: |
           install_package() {
@@ -34,6 +35,7 @@ jobs:
             cp -R modules "$destination/"
           }
           install_package local typcv typst.toml
+          install_package preview chuli-cv typst.toml
           install_package preview fontawesome .typst/packages/preview/fontawesome/0.1.0/typst.toml
 
       - name: Compile templates
