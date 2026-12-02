@@ -18,16 +18,37 @@ jobs:
           submodules: 'recursive'
 
       - name: Setup Typst
-        uses: yusancky/setup-typst@v2.0.1
-        id: setup-typst
+        uses: typst-community/setup-typst@v4
         with:
-          version: 'latest'
+          typst-version: 'latest'
 
-      - run: typst compile ./template/cv.typ --font-path ./src/fonts --root .
-      - run: typst compile ./template/letter.typ --font-path ./src/fonts --root .
+      # Install local packages for both templates so CI tests the current source,
+      # not stale versions published to the Typst registry.
+      - name: Install local Typst package
+        run: |
+          install_package() {
+            local namespace="$1" name="$2" manifest="$3"
+            local destination=".typst/packages/$namespace/$name/0.1.0"
+            mkdir -p "$destination"
+            sed "s/^name = .*/name = \"$name\"/" "$manifest" > "$destination/typst.toml"
+            cp lib.typ "$destination/"
+            cp -R modules "$destination/"
+          }
+          install_package local typcv typst.toml
+          install_package preview chuli-cv typst.toml
+          install_package preview fontawesome .typst/packages/preview/fontawesome/0.1.0/typst.toml
+          sed -i 's/@preview\/fontawesome:0.1.0/@preview\/fontawesome:0.2.0/' \
+            .typst/packages/preview/chuli-cv/0.1.0/lib.typ
+
+      - name: Compile templates
+        env:
+          TYPST_PACKAGE_PATH: ${{ github.workspace }}/.typst/packages
+        run: |
+          typst compile ./template/cv.typ --font-path ./fonts --root . ./template/cv.pdf
+          typst compile ./template/letter.typ --font-path ./fonts --root . ./template/letter.pdf
 
       - name: Upload Artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: output
           path: ./template/*.pdf

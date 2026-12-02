@@ -1,4 +1,4 @@
-#import "@preview/fontawesome:0.1.0": *
+#import "@preview/fontawesome:0.5.0": *
 #import "./styles.typ": *
 
 #let render-education-header(title, logo, company-or-university) = {
@@ -27,4 +27,3 @@
     regular-text-style(location)   
   )
 }
-

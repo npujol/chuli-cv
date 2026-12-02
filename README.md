@@ -13,8 +13,6 @@ These are a minimalistic and modern CV and cover letter written in Typst.
 
 - [brilliant-CV](https://github.com/mintyfrankie/brilliant-CV).
 - [light-cv](https://github.com/AnsgarLichter/light-cv).
-- [Awesome CV
-](https://github.com/posquit0/Awesome-CV).
+- [Awesome CV](https://github.com/posquit0/Awesome-CV).
 - [Ritabh Ranjan's CV](https://www.overleaf.com/articles/ritabh-ranjans-cv/ngtndgryfykt).
 - [hipster-cv](https://github.com/latex-ninja/hipster-cv).
-
