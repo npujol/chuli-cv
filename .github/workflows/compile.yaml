@@ -36,6 +36,7 @@ jobs:
           }
           install_package local typcv typst.toml
           install_package preview fontawesome .typst/packages/preview/fontawesome/0.1.0/typst.toml
+          install_package preview chuli-cv typst.toml
 
       - name: Compile templates
         env:
