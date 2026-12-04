@@ -5,7 +5,7 @@
     "@semantic-release/commit-analyzer",
     "@semantic-release/release-notes-generator",
     ["@semantic-release/exec", {
-      "prepareCmd": "node -e 'const fs=require(\"fs\");const p=\"typst.toml\";const s=fs.readFileSync(p,\"utf8\");fs.writeFileSync(p,s.replace(/^version = \\\"[^\\\"]+\\\"$/m, \\\"version = \\\"${nextRelease.version}\\\"\\\"))'"
+      "prepareCmd": "node -e 'const fs=require(\"fs\");const p=\"typst.toml\";const s=fs.readFileSync(p,\"utf8\");fs.writeFileSync(p,s.replace(/^version = \\\"[^\\\"]+\\\"$/m, `version = \\\"${nextRelease.version}\\\"`))'"
     }],
     "@semantic-release/github"
   ]
