@@ -22,23 +22,13 @@ jobs:
         with:
           typst-version: 'latest'
 
-      # Install local packages for both templates so CI tests the current source,
-      # not stale versions published to the Typst registry.
+      # Compile against the package built from this checkout, not a registry copy.
       - name: Install local Typst package
         run: |
-          install_package() {
-            local namespace="$1" name="$2" manifest="$3"
-            local destination=".typst/packages/$namespace/$name/0.1.0"
-            mkdir -p "$destination"
-            sed "s/^name = .*/name = \"$name\"/" "$manifest" > "$destination/typst.toml"
-            cp lib.typ "$destination/"
-            cp -R modules "$destination/"
-          }
-          install_package local typcv typst.toml
-          install_package preview chuli-cv typst.toml
-          install_package preview fontawesome .typst/packages/preview/fontawesome/0.1.0/typst.toml
-          sed -i 's/@preview\/fontawesome:0.1.0/@preview\/fontawesome:0.2.0/' \
-            .typst/packages/preview/chuli-cv/0.1.0/lib.typ
+          destination=".typst/packages/local/chuli-cv/0.2.0"
+          mkdir -p "$destination"
+          cp typst.toml lib.typ "$destination/"
+          cp -R modules "$destination/"
 
       - name: Compile templates
         env:
