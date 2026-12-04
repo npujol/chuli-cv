@@ -1,4 +1,4 @@
-#import "@preview/chuli-cv:0.1.0": *
+#import "@local/chuli-cv:0.2.0": *
 #show: cover-letter
 
 #letter-header(
